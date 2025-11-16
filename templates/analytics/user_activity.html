@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Activity Log</h2>
+</div>
+
+<div class="card">
+    <div class="card-header bg-light">
+        <h5 class="mb-0">Recent Activities</h5>
+    </div>
+    <div class="card-body">
+        {% if activities %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Activity</th>
+                            <th>Page</th>
+                            <th>IP Address</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for activity in activities %}
+                        <tr>
+                            <td>
+                                <span class="badge bg-primary">{{ activity.get_activity_type_display }}</span>
+                            </td>
+                            <td>
+                                <small>{{ activity.details.path }}</small>
+                                {% if activity.details.query %}
+                                <br><small class="text-muted">Search: "{{ activity.details.query }}"</small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <small class="text-muted">{{ activity.ip_address|default:"N/A" }}</small>
+                            </td>
+                            <td>
+                                <small>{{ activity.timestamp|date:"M j, Y H:i" }}</small>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted text-center py-4">No activity records found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

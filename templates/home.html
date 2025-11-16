@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid bg-primary-mod text-white py-5 mb-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold">Welcome to Zemall</h1>
+                <p class="lead mb-4">Your secure e-commerce platform for amazing deals and trusted sellers.</p>
+                <p>Join thousands of satisfied customers and start shopping securely today.</p>
+
+                {% if not user.is_authenticated %}
+                <div class="mt-4">
+                    <a class="btn btn-light btn-lg me-3" href="{% url 'register' %}" role="button">
+                        <i class="fas fa-user-plus me-2"></i>Sign Up
+                    </a>
+                    <a class="btn btn-outline-light btn-lg" href="{% url 'login' %}" role="button">
+                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                    </a>
+                </div>
+                {% else %}
+                <div class="mt-4">
+                    <a class="btn btn-success btn-lg me-3" href="{% url 'product_list' %}" role="button">
+                        <i class="fas fa-shopping-bag me-2"></i>Browse Products
+                    </a>
+                    <a class="btn btn-outline-light btn-lg" href="{% url 'product_search' %}" role="button">
+                        <i class="fas fa-search me-2"></i>Search Products
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            <div class="col-lg-4 text-center">
+                <div class="bg-white rounded-circle p-4 d-inline-flex align-items-center justify-content-center text-primary" style="width: 200px; height: 200px;">
+                    <i class="fas fa-shield-alt fa-5x"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Features Section -->
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body brown-effect text-center">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center text-white mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-lock fa-2x"></i>
+                    </div>
+                    <h5 class="card-title">Secure Shopping</h5>
+                    <p class="card-text">Bank-level security for all your transactions and personal data. Your privacy is our priority.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body brown-effect text-center">
+                    <div class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center text-white mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                    <h5 class="card-title">Trusted Sellers</h5>
+                    <p class="card-text">All sellers are verified and monitored for quality assurance. Shop with confidence.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body brown-effect text-center">
+                    <div class="bg-info rounded-circle d-inline-flex align-items-center justify-content-center text-white mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-exchange-alt fa-2x"></i>
+                    </div>
+                    <h5 class="card-title">Easy Returns</h5>
+                    <p class="card-text">Hassle-free returns and dedicated customer support for all your purchases.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Type Specific Content -->
+    {% if user.is_authenticated %}
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body cr text-center">
+                    <h4>Welcome back, {{ user.username }}!</h4>
+                    <div class="m-3 bg-white rounded-circle p-4 d-inline-flex align-items-center justify-content-center text-primary" style="width: 200px; height: 200px;">
+                    <i class="fas fa-cart-shopping fa-5x"></i>
+                    </div>
+                    <p class="mb-3">You are logged in as a <strong>{{ user.get_user_type_display }}</strong>.</p>
+
+                    <div class="row">
+                        {% if user.user_type == 'customer' %}
+                        <div class="col-md-6">
+                            <a href="{% url 'product_list' %}" class="btn btn-primary w-100 mb-2">
+                                <i class="fas fa-shopping-bag me-2"></i>Shop Now
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="{% url 'upgrade_seller' %}" class="btn btn-success w-100 mb-2">
+                                <i class="fas fa-store me-2"></i>Become a Seller
+                            </a>
+                        </div>
+                        {% elif user.user_type == 'seller' %}
+                        <div class="col-md-4">
+                            <a href="{% url 'seller_dashboard' %}" class="btn btn-primary w-100 mb-2">
+                                <i class="fas fa-tachometer-alt me-2"></i>Seller Dashboard
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="{% url 'add_product' %}" class="btn btn-success w-100 mb-2">
+                                <i class="fas fa-plus me-2"></i>Add Product
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <a href="{% url 'seller_performance' %}" class="btn btn-info w-100 mb-2">
+                                <i class="fas fa-chart-line me-2"></i>View Analytics
+                            </a>
+                        </div>
+                        {% elif user.user_type == 'admin' %}
+                        <div class="col-md-6">
+                            <a href="{% url 'admin_dashboard' %}" class="btn btn-primary w-100 mb-2">
+                                <i class="fas fa-cog me-2"></i>Admin Dashboard
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="{% url 'platform_overview' %}" class="btn btn-info w-100 mb-2">
+                                <i class="fas fa-chart-bar me-2"></i>Platform Analytics
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Statistics Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Why Choose Zemall?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3 mb-3">
+                            <h3 class="text-primary">100%</h3>
+                            <p class="text-muted">Secure Transactions</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <h3 class="text-success">24/7</h3>
+                            <p class="text-muted">Customer Support</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <h3 class="text-info">1000+</h3>
+                            <p class="text-muted">Happy Customers</p>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <h3 class="text-warning">500+</h3>
+                            <p class="text-muted">Verified Sellers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

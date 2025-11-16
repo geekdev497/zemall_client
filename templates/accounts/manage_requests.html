@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Manage Seller Requests</h2>
+        <div>
+            <span class="badge bg-warning">{{ pending_requests.count }} Pending</span>
+            <span class="badge bg-success ms-2">{{ approved_requests.count }} Approved</span>
+            <span class="badge bg-danger ms-2">{{ rejected_requests.count }} Rejected</span>
+        </div>
+    </div>
+
+    <!-- Pending Requests -->
+    <div class="card mb-4">
+        <div class="card-header bg-warning text-dark">
+            <h5 class="mb-0">Pending Applications</h5>
+        </div>
+        <div class="card-body">
+            {% if pending_requests %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Business Name</th>
+                            <th>Business Description</th>
+                            <th>Applied On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for request in pending_requests %}
+                        <tr>
+                            <td>
+                                <strong>{{ request.user.username }}</strong><br>
+                                <small class="text-muted">{{ request.user.email }}</small>
+                            </td>
+                            <td>{{ request.business_name }}</td>
+                            <td>
+                                <small>{{ request.business_description|truncatewords:15 }}</small>
+                                {% if request.business_description|wordcount > 15 %}
+                                <button type="button" class="btn btn-sm btn-outline-info"
+                                        data-bs-toggle="modal" data-bs-target="#descModal{{ request.id }}">
+                                    Read More
+                                </button>
+                                {% endif %}
+                            </td>
+                            <td>{{ request.requested_at|date:"M j, Y" }}</td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="{% url 'approve_seller_request' request.id %}"
+                                       class="btn btn-success"
+                                       onclick="return confirm('Approve this seller application?')">
+                                        Approve
+                                    </a>
+                                    <a href="{% url 'reject_seller_request' request.id %}"
+                                       class="btn btn-danger"
+                                       onclick="return confirm('Reject this seller application?')">
+                                        Reject
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Description Modal -->
+                        <div class="modal fade" id="descModal{{ request.id }}" tabindex="-1">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Business Description</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <p>{{ request.business_description }}</p>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted text-center py-3">No pending seller requests.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Recently Approved -->
+    {% if approved_requests %}
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Recently Approved</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Business Name</th>
+                            <th>Approved By</th>
+                            <th>Approved On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for request in approved_requests %}
+                        <tr>
+                            <td>{{ request.user.username }}</td>
+                            <td>{{ request.business_name }}</td>
+                            <td>{{ request.reviewed_by.username|default:"System" }}</td>
+                            <td>{{ request.reviewed_at|date:"M j, Y"|default:"N/A" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Recently Rejected -->
+    {% if rejected_requests %}
+    <div class="card">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">Recently Rejected</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Business Name</th>
+                            <th>Rejected By</th>
+                            <th>Rejected On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for request in rejected_requests %}
+                        <tr>
+                            <td>{{ request.user.username }}</td>
+                            <td>{{ request.business_name }}</td>
+                            <td>{{ request.reviewed_by.username|default:"System" }}</td>
+                            <td>{{ request.reviewed_at|date:"M j, Y"|default:"N/A" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

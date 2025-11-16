@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Become a Seller on Zemall</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6 class="alert-heading">Seller Benefits</h6>
+                    <ul class="mb-0">
+                        <li>List unlimited products for sale</li>
+                        <li>Reach thousands of potential customers</li>
+                        <li>Manage your inventory and orders</li>
+                        <li>Access seller analytics and insights</li>
+                    </ul>
+                </div>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {{ form|crispy }}
+
+                    <div class="card border-warning mt-4">
+                        <div class="card-header bg-warning">
+                            <h6 class="mb-0">Seller Agreement</h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="small">
+                                By becoming a seller, you agree to:
+                            </p>
+                            <ul class="small">
+                                <li>Provide accurate product information</li>
+                                <li>Maintain fair pricing and business practices</li>
+                                <li>Process orders in a timely manner</li>
+                                <li>Comply with all applicable laws and regulations</li>
+                                <li>Protect customer data and privacy</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <a href="{% url 'user_profile' %}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-success">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

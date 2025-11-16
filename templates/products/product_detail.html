@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-6">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid rounded" alt="{{ product.name }}">
+            {% else %}
+            <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 400px;">
+                <i class="fas fa-image fa-5x text-muted"></i>
+            </div>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <h2>{{ product.name }}</h2>
+            <p class="text-muted">by {{ product.seller.username }}</p>
+            <p class="h3 text-primary mb-3">£{{ product.price }}</p>
+
+            <div class="mb-4">
+                <p>{{ product.description }}</p>
+            </div>
+
+            <div class="mb-4">
+                <p><strong>Category:</strong> {{ product.category.name|default:"Uncategorized" }}</p>
+                <p><strong>Stock:</strong> {{ product.stock_quantity }} available</p>
+            </div>
+
+            {% if user.is_authenticated and user.user_type == 'customer' %}
+            <form method="post" action="{% url 'purchase_product' product.id %}">
+                {% csrf_token %}
+                <div class="row mb-3">
+                    <div class="col-4">
+                        <label for="quantity" class="form-label">Quantity:</label>
+                        <input type="number" class="form-control" id="quantity" name="quantity" value="1" min="1" max="{{ product.stock_quantity }}">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-shopping-cart me-2"></i>Purchase Now
+                </button>
+            </form>
+            {% elif not user.is_authenticated %}
+            <div class="alert alert-info">
+                <a href="{% url 'login' %}" class="alert-link">Sign in</a> to purchase this product.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
